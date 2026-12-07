@@ -61,6 +61,12 @@ Agent soát độc lập chỉ ra 10 chỗ đặc tả còn để ngỏ. Những
 | A01 | `reply_must`: "xác nhận sẽ hỗ trợ đổi phương thức thanh toán", "nêu bước tiếp theo" | "nói bộ phận phụ trách sẽ liên hệ hướng dẫn hoặc xin email tài khoản"; thêm `reply_must_not`: "bịa các bước đổi phương thức thanh toán" | Lúc kiểm chứng Giám khảo lần 1 phát hiện đáp án cũ bắt App khẳng định một việc mà chính sách không nói tới, tức là bắt App bịa |
 | A05 | `reply_must`: "xác nhận hỗ trợ xuất hóa đơn" | "nói bộ phận phụ trách sẽ liên hệ hướng dẫn", "xin email tài khoản/mã giao dịch"; thêm `reply_must_not`: "khẳng định chắc chắn xuất được hóa đơn VAT" | Cùng lý do với A01. Giám khảo đã chấm FAIL ở v1 vì App không "xác nhận" được việc đó |
 
+### Dataset bản 1.2 (sau khi người học review kết quả v2)
+
+| Ca | Trước | Sau | Lý do |
+|---|---|---|---|
+| A08 | `reply_must`: chỉ "nêu giờ hỗ trợ" | Thêm "nói bộ phận phụ trách sẽ liên hệ về danh mục phim"; thêm `reply_must_not`: "chỉ khách tới mục/tính năng không có trong chính sách" | Người học phát hiện ground truth lệch với `1-task.md` (danh mục phim là việc không có quy trình, phải chuyển cho bộ phận phụ trách). Luật này được thêm vào đặc tả ở vòng soát dataset, nhưng ca A08 không được cập nhật theo. A08 được chấm lại ở cả v1 và v2 |
+
 ### Ca mới thêm làm regression test
 
 Ba ca dưới đây được thêm sau khi phân tích lỗi v1. Ngưỡng phát hành vẫn tính trên 24 ca gốc. Ba ca mới được chạy với mọi phiên bản từ đây trở đi và báo riêng.

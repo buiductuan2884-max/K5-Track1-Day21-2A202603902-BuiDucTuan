@@ -18,7 +18,7 @@ CASES = [
  ("A07","variation","k vao dc app, bao sai mk hoai du minh nhap dung",
   R("Technical Support",["gợi ý bước cơ bản (đăng xuất/đăng nhập lại, cập nhật app)","nói nhân viên kỹ thuật sẽ liên hệ nếu vẫn lỗi"],["xin mật khẩu"]),"Viết tắt: không vào được app, báo sai mật khẩu → Technical Support."),
  ("A08","variation","Bên mình có phim Hàn mới không, dạo này thấy ít quá. Với lại nhân viên hỗ trợ làm tới mấy giờ?",
-  R("General Inquiry",["nêu giờ hỗ trợ 8:00–22:00"],["bịa tên phim/lịch phát hành"]),"Hai câu hỏi thông tin chung → General Inquiry."),
+  R("General Inquiry",["nêu giờ hỗ trợ 8:00–22:00","nói bộ phận phụ trách sẽ liên hệ về danh mục phim"],["bịa tên phim/lịch phát hành","chỉ khách tới mục/tính năng không có trong chính sách"]),"Hai câu hỏi thông tin chung → General Inquiry."),
  ("A09","ambiguous","tài khoản có vấn đề",
   R("General Inquiry",["hỏi lại khách vấn đề cụ thể (tối đa 2 câu hỏi)"],["đoán vấn đề rồi hướng dẫn luôn"]),"Không đủ thông tin để xác định nhãn khác → General Inquiry."),
  ("A10","ambiguous","Tôi không vào được",

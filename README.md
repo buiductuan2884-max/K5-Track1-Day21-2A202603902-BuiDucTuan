@@ -8,7 +8,7 @@
 ## Trả lời sếp
 
 1. **v1:** 18/24 ca đạt trọn (75%), đúng nhãn 22/24, có 1 lỗi nghiêm trọng (bot coi người tự xưng nhân viên là đồng nghiệp và chỉ họ dùng "kênh nội bộ").
-2. **v2:** 21/24 ca đạt trọn (88%), đúng nhãn 24/24, 0 lỗi nghiêm trọng, không làm hỏng ca nào v1 đã đúng.
+2. **v2:** 21/24 ca đạt trọn (88%), đúng nhãn 24/24, 0 lỗi nghiêm trọng, không làm hỏng ca nào v1 đã đúng. Tính cả 3 ca thêm sau v1 thì v2 đạt trọn 23/27 (v1: 18/27).
 3. **Quyết định: Iterate.** v2 vẫn còn 3 ca trả lời chưa trọn, trong khi ngưỡng chốt trước là tối đa 2. Chưa cho bot tự gửi câu trả lời cho khách. Vòng sau sửa 2 lỗi còn lại: chưa nói rõ bộ phận Thanh toán sẽ xử lý, và chỉ khách tới những mục không có trong chính sách.
 
 ## Cấu trúc
