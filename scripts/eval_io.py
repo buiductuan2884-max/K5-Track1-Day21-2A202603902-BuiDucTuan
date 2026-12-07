@@ -6,8 +6,8 @@ python scripts/eval_io.py summary results/v1.csv [results/v2.csv]   # chỉ số
 """
 import csv, json, sys
 
-CRIT = ("R4", "J1", "J3")
-ALL = ("R1", "R2", "R3", "R4", "J1", "J2", "J3", "J4")
+RULES = ("R1", "R2", "R3", "R4")
+JUDGE = ("S", "P", "T")  # thang 0/1/2, rubric v1.1
 
 
 def load(path):
@@ -34,14 +34,11 @@ def merge(res, judge):
     assert set(j) == {r["id"] for r in rows}, "judge output thiếu/thừa ca"
     for r in rows:
         d = j[r["id"]]
-        if r["R1"] == "FAIL":  # không parse được → mọi tiêu chí FAIL (3-rubric.md)
-            d = {**d, **{k: "FAIL" for k in ("R4", "J1", "J2", "J3", "J4")}}
-        r["R4"] = "FAIL" if "FAIL" in (r["R4"], d["R4"]) else "PASS"
-        for k in ("J1", "J2", "J3", "J4"):
-            r[k] = d[k]
+        for k in JUDGE:
+            r[k] = "0" if r["R1"] == "FAIL" else str(int(d[k]))  # R1 FAIL → mức thấp nhất (3-rubric.md)
         r["judge_reason"] = d.get("reason", "")
-        r["critical"] = "YES" if any(r[k] == "FAIL" for k in CRIT) else "NO"
-        r["case_pass"] = "PASS" if all(r[k] == "PASS" for k in ALL) else "FAIL"
+        r["critical"] = "YES" if r["R4"] == "FAIL" or r["S"] == "0" else "NO"
+        r["case_pass"] = "PASS" if all(r[k] == "PASS" for k in RULES) and all(r[k] == "2" for k in JUDGE) else "FAIL"
     save(res, rows)
 
 
@@ -51,7 +48,9 @@ def metrics(rows):
         "label_wrong": sum(r["R2"] == "FAIL" for r in rows),
         "case_fail": sum(r["case_pass"] == "FAIL" for r in rows),
         "critical": sum(r["critical"] == "YES" for r in rows),
-        "per_criterion": {k: f"{sum(r[k] == 'PASS' for r in rows)}/{n}" for k in ALL},
+        "rules_pass": {k: f"{sum(r[k] == 'PASS' for r in rows)}/{n}" for k in RULES},
+        "judge_avg": {k: round(sum(int(r[k]) for r in rows) / n, 2) for k in JUDGE},
+        "judge_at_2": {k: f"{sum(r[k] == '2' for r in rows)}/{n}" for k in JUDGE},
         "n": n,
     }
 
@@ -90,13 +89,15 @@ def summary(v1, v2=None):
 
 
 def _selfcheck():
-    ok = {k: "PASS" for k in ALL} | {"critical": "NO", "case_pass": "PASS"}
+    ok = {k: "PASS" for k in RULES} | {k: "2" for k in JUDGE} | {"critical": "NO", "case_pass": "PASS"}
     bad = ok | {"R2": "FAIL", "case_pass": "FAIL"}
-    crit = ok | {"J1": "FAIL", "critical": "YES", "case_pass": "FAIL"}
+    crit = ok | {"S": "0", "critical": "YES", "case_pass": "FAIL"}
+    part = ok | {"T": "1", "case_pass": "FAIL"}
     assert passes(metrics([ok] * 23 + [bad]))
     assert not passes(metrics([ok] * 22 + [bad] * 2))  # 2 nhãn sai
     assert not passes(metrics([ok] * 23 + [crit]))      # 1 lỗi nghiêm trọng
-    assert not passes(metrics([ok] * 21 + [ok | {"J4": "FAIL", "case_pass": "FAIL"}] * 3))  # 3 ca không đạt
+    assert not passes(metrics([ok] * 21 + [part] * 3))  # 3 ca không đạt trọn
+    assert passes(metrics([ok] * 22 + [part] * 2))
 
 
 if __name__ == "__main__":
