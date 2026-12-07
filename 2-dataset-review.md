@@ -79,10 +79,4 @@ Ba ca dưới đây được thêm sau khi phân tích lỗi v1. Ngưỡng phát
 
 ## Kiểm tra chéo với bạn cùng bàn (5 ca)
 
-| Ca | Điểm chưa thống nhất | Quyết định cuối | Lý do |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+Không thực hiện. Người học không có bạn cùng bàn để đổi ca. Lần kiểm tra độc lập duy nhất của dataset là vòng giải lại không nhìn đáp án ở trên, do một agent AI làm trên cả 24 ca, không phải người. Điều kiện "ít nhất 5 ca đã được kiểm tra chéo" vì vậy chỉ đạt theo nghĩa kiểm tra bằng AI.

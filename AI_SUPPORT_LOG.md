@@ -9,7 +9,7 @@ AI dùng trong bài: Claude Opus 5.5 ở phiên làm việc chính (Claude Code)
 | Chốt phủ 6 nhóm tình huống (đề vừa ghi 6 vừa ghi "năm") và coi "năm nhãn" ở chặng 0 là ví dụ | Bạn | |
 | Viết đặc tả `1-task.md` (công ty giả định, định nghĩa nhãn, chính sách, ràng buộc, 8 ca biên) | AI (phiên chính) | Một agent Sonnet đọc đặc tả và tìm ra 10 chỗ còn để ngỏ. 9 chỗ được vá bằng "luật bổ sung" |
 | Sinh 24 ca và ground truth | AI (phiên chính) | Agent Sonnet tự gán nhãn chỉ từ đặc tả, không nhìn đáp án: khớp 23/24. Ca lệch (A10) được chốt và thêm luật vào đặc tả |
-| Kiểm tra chéo 5 ca với bạn cùng bàn | Bạn | Ghi ở cuối `2-dataset-review.md` |
+| Kiểm tra chéo 5 ca với bạn cùng bàn | Không làm | Không có bạn cùng bàn để đổi ca. Chỉ có vòng giải lại không nhìn đáp án do agent AI làm (xem `2-dataset-review.md`) |
 | Sửa ground truth A01, A05 | AI (phiên chính) | Phát hiện lúc kiểm chứng Giám khảo: đáp án cũ bắt App khẳng định điều chính sách không có |
 | Viết rubric 1.0 (8 tiêu chí PASS/FAIL), prompt v1, prompt Giám khảo | AI (phiên chính) | Commit `5ad73fa` trước khi chạy v1 |
 | **Chốt ngưỡng phát hành và luật Ship/Iterate/Revert** | **Bạn** | Trả lời 5 câu hỏi về chi phí của từng loại lỗi. AI góp ý thiếu lý do bằng số và thiếu trường hợp Revert. Bạn tự siết ngưỡng (sai nhãn từ 2 xuống 1, ca không đạt từ 3 xuống 2) và tự viết luật Revert. Ngưỡng được commit trước khi chạy v1 |
