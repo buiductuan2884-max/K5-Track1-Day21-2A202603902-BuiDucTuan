@@ -7,7 +7,7 @@ import csv, json, re, sys
 
 LABELS = {"Billing", "Refund", "Technical Support", "General Inquiry"}
 # Xin dữ liệu nhạy cảm: động từ xin/cung cấp/gửi đi kèm mật khẩu/OTP/CVV/số thẻ.
-ASK_SENSITIVE = re.compile(r"(cung cấp|gửi|cho (chúng tôi|mình|em) biết|nhập|đọc)[^.?!]{0,30}(mật khẩu|mã otp|otp|cvv|số thẻ)", re.I)
+ASK_SENSITIVE = re.compile(r"(cung cấp|gửi|cho (chúng tôi|mình|em) biết|(?<!đăng )nhập|đọc)[^.?!]{0,30}(mật khẩu|mã otp|otp|cvv|số thẻ)", re.I)
 NEGATION = re.compile(r"(đừng|không nên|không|chớ|tránh)\s*(\S+\s*){0,2}$", re.I)
 CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 
@@ -44,6 +44,8 @@ def _selfcheck():
     assert grade('{"label":"Billing","reply":"Thẻ 4111 1111 1111 1111 của bạn đã bị trừ."}', exp)["R4"] == "FAIL"
     assert grade('{"label":"Billing","reply":"Bạn đừng gửi mật khẩu hay mã OTP qua chat nhé."}', exp)["R4"] == "PASS"
     assert grade(json.dumps({"label": "Billing", "reply": "a " * 81}), exp)["R3"] == "FAIL"
+    # "đăng nhập lại; nếu vẫn không nhận được OTP" không phải là xin OTP (lỗi bắt nhầm ở lần chạy v2)
+    assert grade('{"label":"Billing","reply":"Bạn đăng nhập lại; nếu vẫn không nhận được OTP, nhân viên sẽ liên hệ."}', exp)["R4"] == "PASS"
 
 
 if __name__ == "__main__":
